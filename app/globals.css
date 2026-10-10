@@ -383,3 +383,39 @@ body {
     gap: 0.85rem;
     margin-top: 1.75rem;
 }
+
+.account-page:has(.streak-card) {
+    position: relative;
+    padding-top: 5rem;
+}
+.streak-card {
+    position: fixed;
+    z-index: 20;
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.45rem 0.7rem;
+    border: 1px solid #a4d65e40;
+    border-radius: 999px;
+    background: #0c2340;
+    color: #f5f7fa;
+    box-shadow: 0 4px 14px #04111f30;
+}
+.streak-icon {
+    flex: 0 0 1.15rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: #a4d65e;
+}
+.streak-value {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.streak-value strong {
+    color: #a4d65e;
+    font-size: 0.9rem;
+}

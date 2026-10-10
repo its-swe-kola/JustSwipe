@@ -5,10 +5,12 @@ interface StoreScoreType {
     username: string;
     sub: string;
     score: number;
+    streaks: number;
 }
 
-export async function storeScore({ username, sub, score }: StoreScoreType) {
+export async function storeScore({ username, sub, score, streaks }: StoreScoreType) {
     const today = new Date().toISOString().split('T')[0]; //is date consistent across app
+    const newStreak = streaks + 1;
 
     const input: TransactWriteCommandInput = {
         TransactItems: [
@@ -33,12 +35,15 @@ export async function storeScore({ username, sub, score }: StoreScoreType) {
                         recordId: 'SUMMARY',
                     },
 
-                    UpdateExpression: 'ADD overallScore :score, gamesPlayed :one SET username = :username',
+                    UpdateExpression:
+                        'ADD overallScore :score, gamesPlayed :one SET username = :username, lastPlayedDate = :today, streaks =:newStreak',
 
                     ExpressionAttributeValues: {
                         ':score': score,
                         ':one': 1,
                         ':username': username,
+                        ':today': today,
+                        ':newStreak': newStreak,
                     },
                 },
             },
@@ -48,9 +53,12 @@ export async function storeScore({ username, sub, score }: StoreScoreType) {
 
     try {
         const command = new TransactWriteCommand(input);
-        const response = await dynamoClient.send(command);
-        console.log(response);
-        return response;
+        const res = await dynamoClient.send(command);
+
+        console.log(res);
+        return {
+            newStreak,
+        };
     } catch (err) {
         console.error('Failed to Store score', err);
         throw err;

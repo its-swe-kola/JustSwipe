@@ -4,13 +4,18 @@ import { cookies } from 'next/headers';
 import { calculateScore, InvalidAnswersError } from '@/app/game/calculateScore';
 import { getQuestions } from '@/app/aws/getDynamodbQuestions';
 import type { Question } from '@/app/game/types';
+import { userState } from '@/app/aws/userStateDynamodb/userState';
+import { validateStreak } from '@/utils/validateStreaks';
 
 export async function POST(request: Request) {
     try {
+        let streaks: number;
+        //data validtion for score - runtime check
         const data: unknown = await request.json();
         if (typeof data !== 'object' || data === null || !('userAns' in data)) {
             return Response.json({ error: 'Missing answers' }, { status: 400 });
         }
+
         const today = new Date().toISOString().split('T')[0];
         const questions: Question[] | undefined = await getQuestions(today);
 
@@ -21,6 +26,7 @@ export async function POST(request: Request) {
             );
         }
 
+        //calculate the score
         const score = calculateScore(data.userAns, questions);
 
         //check cookies
@@ -35,9 +41,25 @@ export async function POST(request: Request) {
             if (!payload?.username || !payload?.sub) {
                 return Response.json({ message: 'missing username or sub' });
             }
+            //get the user state
+            const usersState = await userState(payload?.sub);
+            if (!usersState.Item) {
+                streaks = 0;
+            } else {
+                let lastPlayedDate = usersState.Item?.lastPlayedDate;
+                let dbStreaks = usersState.Item?.streaks;
 
-            await storeScore({ username: payload?.username, sub: payload?.sub, score });
-            return Response.json({ success: true, score: score }, { status: 201 }); //what is 201
+                streaks = validateStreak({ dbLastPlayedDate: lastPlayedDate, dbStreaks });
+            }
+
+            const { newStreak } = await storeScore({
+                username: payload?.username,
+                sub: payload?.sub,
+                score,
+                streaks,
+            });
+
+            return Response.json({ success: true, score: score, newStreak: newStreak }, { status: 201 }); //what is 201
         } else {
             return Response.json({ score: score });
         }

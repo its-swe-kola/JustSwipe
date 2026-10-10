@@ -2,13 +2,11 @@ import { dynamoClient } from '@/config/dynamodbClient';
 import { GetCommand } from '@aws-sdk/lib-dynamodb';
 
 export async function userState(userSub: string) {
-    const todaysDate = new Date().toISOString().split('T')[0];
-
     const params = {
         TableName: 'jusswipe-score-dynamodb',
         Key: {
             userId: userSub,
-            recordId: todaysDate,
+            recordId: 'SUMMARY',
         },
     };
 
