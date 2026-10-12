@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import PageCard from '../components/PageCard';
-import Streaks from '../components/Streaks';
 import { isLeaderboardEntry, LEADERBOARD_LIMIT, type LeaderboardEntry } from './types';
 
 export default function Leaderboard() {
@@ -11,7 +10,6 @@ export default function Leaderboard() {
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [attempt, setAttempt] = useState(0);
-    const [streaks, setStreaks] = useState<number | null>(null);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -49,26 +47,8 @@ export default function Leaderboard() {
         return () => controller.abort();
     }, [attempt]);
 
-    useEffect(() => {
-        async function checkUserState() {
-            const res = await fetch('/api/checkUserState');
-            const data = await res.json();
-            setStreaks(data.streaks);
-        }
-
-        checkUserState();
-    }, []);
-
-    function showStreaks() {
-        if (streaks != null) {
-            return <Streaks streaks={streaks} />;
-        }
-    }
-
     return (
         <PageCard eyebrow="TOP 7" title="Leaderboard" description="See who's setting the pace on the court.">
-            {/* Pass the current user's streak here when its data source is ready. */}
-            {showStreaks()}
             <div className="leaderboard-content" aria-busy={loading}>
                 {loading ? (
                     <p role="status" className="account-description">

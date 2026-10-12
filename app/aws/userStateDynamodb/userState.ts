@@ -1,13 +1,14 @@
 import { dynamoClient } from '@/config/dynamodbClient';
 import { GetCommand } from '@aws-sdk/lib-dynamodb';
 
-//here we are getting the users summary data to make checks for streaks and lastplayed.
 export async function userState(userSub: string) {
+    const todaysDate = new Date().toISOString().split('T')[0];
+
     const params = {
         TableName: 'jusswipe-score-dynamodb',
         Key: {
             userId: userSub,
-            recordId: 'SUMMARY',
+            recordId: todaysDate,
         },
     };
 
@@ -21,3 +22,7 @@ export async function userState(userSub: string) {
         throw error;
     }
 }
+
+//you can use a try clock so that you can catch any errors and it passed down the route.
+//NEXT handle unauthorised user errors and ensure score of the same date is handled.
+//ensure guest players only play once.

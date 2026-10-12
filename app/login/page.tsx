@@ -75,7 +75,7 @@ export default function Login() {
                 </button>
             </form>
             <p className="account-footer">
-                New here? <Link href="/signUp">Sign up</Link>
+                New here? <Link href="/signUp">Create an account</Link>
             </p>
         </PageCard>
     );

@@ -202,7 +202,7 @@ export default function GameClient() {
                         throw new Error(error.error ?? 'Unable to submit your score'); //check this
                     }
                     const res = await response.json();
-                    router.push(`/score?score=${res.score}&streak=${res.newStreak}`);
+                    router.push(`/score?score=${res.score}`);
                 } catch (error) {
                     setSubmitError(error instanceof Error ? error.message : 'Unable to submit your score');
                 }

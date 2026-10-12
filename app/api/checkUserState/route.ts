@@ -1,13 +1,10 @@
 import { cookies } from 'next/headers';
 import { verifyJwt } from '../../aws/auth/jwt';
 import { userState } from '../../aws/userStateDynamodb/userState';
-import { validateStreak } from '@/utils/validateStreaks';
 
 export async function GET() {
-    const todaysDate = new Date().toISOString().split('T')[0];
     let userPlayed = false;
-    let userStreaks;
-
+    const todaysDate = new Date().toISOString().split('T')[0];
     //check cookies
     const cookieStore = await cookies();
     const token = cookieStore.get('accessToken')?.value;
@@ -24,32 +21,16 @@ export async function GET() {
     //run dynamodb function that checks the db
     const res = await userState(payload?.sub);
 
-    let lastPlayedDate = res?.Item?.lastPlayedDate;
-    let streaks = res.Item?.streaks;
-
-    userStreaks = validateStreak({ dbLastPlayedDate: lastPlayedDate, dbStreaks: streaks });
-
-    if (res?.Item?.lastPlayedDate == todaysDate) {
+    if (res?.Item) {
         userPlayed = true;
     }
 
     //console.log('userTest response', res);
     return Response.json({
         played: userPlayed,
-        streaks: userStreaks,
     });
 }
 
 /**
  * user comes on homw screen, you get play button or score and leaderboard.
- *
- * LASTPLAYED DATE CAN BE TWO THINGS
- * ANYDATE
- * TODAY =>
- *
- *DO SOME CLEANING 
- APPLY ONE GAME PLAY FOR UNAUTH USERS 
- ADD MORE QUESTIONS 
-
- *
  */
