@@ -2,6 +2,7 @@
 
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import PageCard from '../components/PageCard';
 import Streaks from '../components/Streaks';
@@ -12,6 +13,12 @@ function ScoreContent() {
     const streakParam = params.get('streak') ?? params.get('streaks');
     const streaks = streakParam !== null && streakParam.trim() !== '' ? Number(streakParam) : null;
     const hasScore = score !== null && score.trim() !== '' && Number.isFinite(Number(score)) && Number(score) >= 0;
+
+    function showStreaks() {
+        if (streaks != null && Number.isSafeInteger(streaks) && streaks >= 0) {
+            return <Streaks streaks={streaks} />;
+        }
+    }
 
     return (
         <PageCard
@@ -30,7 +37,7 @@ function ScoreContent() {
                     <p className="score-caption">Keep your basketball knowledge sharp.</p>
                 </div>
             )}
-            <Streaks streaks={streaks} />
+            {showStreaks()}
             <div className="score-actions">
                 <Link className="account-button" href="/leaderboard">
                     View leaderboard

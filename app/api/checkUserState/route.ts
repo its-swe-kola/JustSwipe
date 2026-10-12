@@ -24,17 +24,11 @@ export async function GET() {
     //run dynamodb function that checks the db
     const res = await userState(payload?.sub);
 
-    //this is for streaks
-    //if (!res?.Item?.lastPlayedDate) {
-    //  userStreaks = 0; //i dont need this
-    //} else {
     let lastPlayedDate = res?.Item?.lastPlayedDate;
     let streaks = res.Item?.streaks;
 
     userStreaks = validateStreak({ dbLastPlayedDate: lastPlayedDate, dbStreaks: streaks });
-    //}
 
-    //userStreaks = res?.Item?.lastPlayedDate ? todaysDate : prevDate;
     if (res?.Item?.lastPlayedDate == todaysDate) {
         userPlayed = true;
     }
@@ -53,6 +47,9 @@ export async function GET() {
  * ANYDATE
  * TODAY =>
  *
- *
+ *DO SOME CLEANING 
+ APPLY ONE GAME PLAY FOR UNAUTH USERS 
+ ADD MORE QUESTIONS 
+
  *
  */

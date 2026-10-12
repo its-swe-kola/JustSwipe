@@ -15,11 +15,6 @@ export default function Home() {
         router.push('/game');
     };
 
-    const handleSignUpButton = () => {
-        router.push('/signUp');
-    };
-
-    //ON creation of account maybe create SUMMARY
     useEffect(() => {
         async function checkUserState() {
             const res = await fetch('/api/checkUserState');
@@ -27,7 +22,6 @@ export default function Home() {
             setPlayed(data.played);
             setStreaks(data.streaks);
             console.log(streaks); //print streaks in JSX
-            //create separate one? for it then display number for auth player.
         }
 
         checkUserState();
@@ -40,8 +34,6 @@ export default function Home() {
     }
 
     function userPlay() {
-        //write checks on state
-
         if (played === null) {
             return <p>Loading...</p>;
         }
@@ -70,9 +62,9 @@ export default function Home() {
                     <Link className="account-button home-secondary" href="/leaderboard">
                         View leaderboard
                     </Link>
-                    <button className="account-button home-secondary" type="button" onClick={handleSignUpButton}>
-                        Sign up
-                    </button>
+                    <Link className="account-button home-secondary" href="/login">
+                        Log in
+                    </Link>
                 </div>
             </PageCard>
         </div>

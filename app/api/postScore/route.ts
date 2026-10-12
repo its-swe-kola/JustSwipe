@@ -7,6 +7,9 @@ import type { Question } from '@/app/game/types';
 import { userState } from '@/app/aws/userStateDynamodb/userState';
 import { validateStreak } from '@/utils/validateStreaks';
 
+//refactor this route it should only send request
+//streaks, score validation adn calculation
+
 export async function POST(request: Request) {
     try {
         let streaks: number;
@@ -22,7 +25,7 @@ export async function POST(request: Request) {
         if (!questions) {
             return Response.json(
                 { error: 'Questions unavailable' },
-                { status: 503 } //what is 503
+                { status: 503 } //service unavailable
             );
         }
 
@@ -41,6 +44,7 @@ export async function POST(request: Request) {
             if (!payload?.username || !payload?.sub) {
                 return Response.json({ message: 'missing username or sub' });
             }
+
             //get the user state
             const usersState = await userState(payload?.sub);
             if (!usersState.Item) {
@@ -53,23 +57,24 @@ export async function POST(request: Request) {
             }
 
             const { newStreak } = await storeScore({
+                //storescore returns the newstreak calcualted at the point of saving
                 username: payload?.username,
                 sub: payload?.sub,
                 score,
                 streaks,
             });
 
-            return Response.json({ success: true, score: score, newStreak: newStreak }, { status: 201 }); //what is 201
+            return Response.json({ success: true, score: score, newStreak: newStreak }, { status: 201 }); //201 - because a new res was successfully generated on the server
         } else {
             return Response.json({ score: score });
         }
     } catch (error) {
         if (error instanceof InvalidAnswersError || error instanceof SyntaxError) {
-            return Response.json({ error: error.message }, { status: 400 });
+            return Response.json({ error: error.message }, { status: 400 }); //client side error
         }
 
         console.error('Unable to store score:', error);
 
-        return Response.json({ error: 'Unable to store score' }, { status: 500 });
+        return Response.json({ error: 'Unable to store score' }, { status: 500 }); //server side error
     }
 }

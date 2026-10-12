@@ -10,7 +10,7 @@ export function validateStreak({ dbLastPlayedDate, dbStreaks }: validateStreakTy
     const prevDate = yesterdayDate.toISOString().split('T')[0];
 
     //let userStreaks = dbLastPlayedDate == todaysDate || prevDate ? dbStreaks : 0;
-    const isCurrent = dbLastPlayedDate === todaysDate || dbLastPlayedDate === prevDate;
+    const isCurrent = dbLastPlayedDate === todaysDate || dbLastPlayedDate === prevDate; //true or false
     const previousStreak = dbStreaks ?? 0;
     return isCurrent ? previousStreak : 0;
 }
