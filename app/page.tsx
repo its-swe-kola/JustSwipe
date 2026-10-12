@@ -25,7 +25,7 @@ export default function Home() {
         }
 
         checkUserState();
-    }, []);
+    });
 
     function showStreaks() {
         if (streaks != null) {

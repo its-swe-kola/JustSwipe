@@ -6,7 +6,6 @@ import { validateStreak } from '@/utils/validateStreaks';
 export async function GET() {
     const todaysDate = new Date().toISOString().split('T')[0];
     let userPlayed = false;
-    let userStreaks;
 
     //check cookies
     const cookieStore = await cookies();
@@ -24,10 +23,10 @@ export async function GET() {
     //run dynamodb function that checks the db
     const res = await userState(payload?.sub);
 
-    let lastPlayedDate = res?.Item?.lastPlayedDate;
-    let streaks = res.Item?.streaks;
+    const lastPlayedDate = res?.Item?.lastPlayedDate;
+    const streaks = res.Item?.streaks;
 
-    userStreaks = validateStreak({ dbLastPlayedDate: lastPlayedDate, dbStreaks: streaks });
+    const userStreaks = validateStreak({ dbLastPlayedDate: lastPlayedDate, dbStreaks: streaks });
 
     if (res?.Item?.lastPlayedDate == todaysDate) {
         userPlayed = true;
