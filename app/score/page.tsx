@@ -19,6 +19,9 @@ function ScoreContent() {
             return <Streaks streaks={streaks} />;
         }
     }
+    /*
+    when route to score page add score to session and then use in store page and use to stop them playing 
+    */
 
     return (
         <PageCard

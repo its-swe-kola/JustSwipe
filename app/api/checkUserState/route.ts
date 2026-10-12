@@ -11,13 +11,16 @@ export async function GET() {
     const cookieStore = await cookies();
     const token = cookieStore.get('accessToken')?.value;
 
-    if (!token) {
-        return Response.json({ error: 'Not authenticated' }, { status: 401 });
-    }
-    const payload = await verifyJwt(token);
-
-    if (!payload?.sub) {
-        return Response.json({ message: 'missing username or sub' });
+    const payload = token ? await verifyJwt(token) : null;
+    if (!payload?.sub || !payload.username) {
+        return Response.json(
+            {
+                success: false,
+                played: cookieStore.get('guestDatePlayed')?.value === todaysDate,
+                streaks: null,
+            },
+            { headers: { 'Cache-Control': 'no-store' } }
+        );
     }
 
     //run dynamodb function that checks the db
@@ -33,10 +36,14 @@ export async function GET() {
     }
 
     //console.log('userTest response', res);
-    return Response.json({
-        played: userPlayed,
-        streaks: userStreaks,
-    });
+    return Response.json(
+        {
+            played: userPlayed,
+            streaks: userStreaks,
+            success: true,
+        },
+        { headers: { 'Cache-Control': 'no-store' } }
+    );
 }
 
 /**

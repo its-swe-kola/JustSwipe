@@ -9,6 +9,8 @@ import Streaks from './components/Streaks';
 export default function Home() {
     const [played, setPlayed] = useState<boolean | null>(null);
     const [streaks, setStreaks] = useState<number | null>(null);
+    const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+    const [stateError, setStateError] = useState<string | null>(null);
     const router = useRouter();
 
     const handlePlayButton = () => {
@@ -16,16 +18,31 @@ export default function Home() {
     };
 
     useEffect(() => {
+        const controller = new AbortController();
         async function checkUserState() {
-            const res = await fetch('/api/checkUserState');
-            const data = await res.json();
-            setPlayed(data.played);
-            setStreaks(data.streaks);
-            console.log(streaks); //print streaks in JSX
+            try {
+                const res = await fetch('/api/checkUserState', { signal: controller.signal, cache: 'no-store' });
+                const data = await res.json();
+                if (controller.signal.aborted) return;
+                if (res.status === 401 || (res.ok && data.success !== true)) {
+                    setAuthenticated(false);
+                    setPlayed(data.played === true);
+                    setStreaks(null);
+                    return;
+                }
+                if (!res.ok) throw new Error('User state request failed');
+                setAuthenticated(true);
+                setPlayed(data.played === true);
+                setStreaks(data.streaks ?? null);
+            } catch {
+                if (!controller.signal.aborted) {
+                    setStateError('Unable to check your account. Please refresh to try again.');
+                }
+            }
         }
-
-        checkUserState();
-    });
+        void checkUserState();
+        return () => controller.abort();
+    }, []);
 
     function showStreaks() {
         if (streaks != null) {
@@ -34,6 +51,12 @@ export default function Home() {
     }
 
     function userPlay() {
+        if (stateError)
+            return (
+                <p role="alert" className="account-error">
+                    {stateError}
+                </p>
+            );
         if (played === null) {
             return <p>Loading...</p>;
         }
@@ -62,9 +85,16 @@ export default function Home() {
                     <Link className="account-button home-secondary" href="/leaderboard">
                         View leaderboard
                     </Link>
-                    <Link className="account-button home-secondary" href="/login">
-                        Log in
-                    </Link>
+                    {authenticated === false && (
+                        <Link className="account-button home-secondary" href="/login">
+                            Log in
+                        </Link>
+                    )}
+                    {authenticated === true && (
+                        <p className="score-caption" role="status">
+                            You’re signed in.
+                        </p>
+                    )}
                 </div>
             </PageCard>
         </div>
