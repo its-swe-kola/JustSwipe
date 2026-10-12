@@ -50,8 +50,8 @@ export async function POST(request: Request) {
             if (!usersState.Item) {
                 streaks = 0;
             } else {
-                let lastPlayedDate = usersState.Item?.lastPlayedDate;
-                let dbStreaks = usersState.Item?.streaks;
+                const lastPlayedDate = usersState.Item?.lastPlayedDate;
+                const dbStreaks = usersState.Item?.streaks;
 
                 streaks = validateStreak({ dbLastPlayedDate: lastPlayedDate, dbStreaks });
             }
