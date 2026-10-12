@@ -60,7 +60,7 @@ beforeEach(() => {
     fetchMock.mockImplementation(async (url: string, options?: RequestInit) => {
         switch (url) {
             case '/api/checkUserState':
-                return { ok: true, status: 200, json: async () => ({ played: false }) };
+                return { ok: true, status: 200, json: async () => ({ played: false, streaks: 2 }) };
             case '/api/questions':
                 return { ok: true, status: 200, json: async () => ({ questions: mockQuestions }) };
             case '/api/postScore':
@@ -69,6 +69,7 @@ beforeEach(() => {
                     status: 201,
                     json: async () => ({
                         score: calculateScore(JSON.parse(options?.body as string).userAns, mockQuestions),
+                        newStreak: 3,
                     }),
                 };
             default:
@@ -100,7 +101,7 @@ test('five correct swipes contribute to the final score', async () => {
     }
 
     await waitFor(() => {
-        expect(push).toHaveBeenCalledWith('/score?score=5');
+        expect(push).toHaveBeenCalledWith('/score?score=5&streak=3');
     });
 });
 
@@ -113,7 +114,7 @@ test('incorrect swipes do not increase the final score', async () => {
     }
 
     await waitFor(() => {
-        expect(push).toHaveBeenCalledWith('/score?score=0');
+        expect(push).toHaveBeenCalledWith('/score?score=0&streak=3');
     });
 });
 
@@ -138,7 +139,7 @@ test('five timeouts finish the game without awarding points', async () => {
     }
 
     await waitFor(() => {
-        expect(push).toHaveBeenCalledWith('/score?score=0');
+        expect(push).toHaveBeenCalledWith('/score?score=0&streak=3');
     });
 });
 
@@ -149,7 +150,7 @@ test('mixed swipes and timeouts submit five distinct results and stop play', asy
         fireEvent.click(screen.getByRole('button', { name: action }));
     }
     expect(screen.queryByRole('button', { name: 'Time up' })).not.toBeInTheDocument();
-    await waitFor(() => expect(push).toHaveBeenCalledWith('/score?score=2'));
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/score?score=2&streak=3'));
     const submissions = fetchMock.mock.calls.filter(([url]) => url === '/api/postScore');
     expect(submissions).toHaveLength(1);
     expect(JSON.parse(submissions[0][1].body).userAns).toEqual([
@@ -187,4 +188,19 @@ test('displays a submission error without navigating to the score page', async (
     }
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to save score');
     expect(push).not.toHaveBeenCalled();
+});
+
+test('uses the streak returned by the save response rather than the earlier user state', async () => {
+    const defaultFetch = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation((url: string, options?: RequestInit) =>
+        url === '/api/postScore'
+            ? Promise.resolve({ ok: true, status: 201, json: async () => ({ score: 0, newStreak: 8 }) })
+            : defaultFetch!(url, options)
+    );
+    render(<Game />);
+    await screen.findByText('Test question 1?');
+    for (let turn = 0; turn < 5; turn += 1) {
+        fireEvent.click(screen.getByRole('button', { name: 'Time up' }));
+    }
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/score?score=0&streak=8'));
 });
