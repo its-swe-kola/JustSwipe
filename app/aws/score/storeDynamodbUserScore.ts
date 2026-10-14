@@ -22,7 +22,6 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
                         username,
                         recordId: today,
                         score: score,
-                        leaderboard: 'OVERALL',
                     },
                     ConditionExpression: 'attribute_not_exists(userId) AND attribute_not_exists(recordId)',
                 },
@@ -36,7 +35,7 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
                     },
 
                     UpdateExpression:
-                        'ADD overallScore :score, gamesPlayed :one SET username = :username, lastPlayedDate = :today, streaks =:newStreak',
+                        'ADD overallScore :score, gamesPlayed :one SET username = :username, lastPlayedDate = :today, streaks = :newStreak, leaderboard = :leaderboard, score = if_not_exists(overallScore, :zero) + :score',
 
                     ExpressionAttributeValues: {
                         ':score': score,
@@ -44,6 +43,8 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
                         ':username': username,
                         ':today': today,
                         ':newStreak': newStreak,
+                        ':leaderboard': 'OVERALL_SUMMARY',
+                        ':zero': 0,
                     },
                 },
             },

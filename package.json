@@ -10,7 +10,8 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "test": "jest",
-        "test:coverage": "jest --coverage"
+        "test:coverage": "jest --coverage",
+        "check": "npm test -- --runInBand && npm run lint && tsc --noEmit"
     },
     "dependencies": {
         "@aws-sdk/client-cognito-identity-provider": "^3.1125.0",

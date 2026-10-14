@@ -19,7 +19,16 @@ export async function POST(request: Request) {
             return Response.json({ error: 'Missing answers' }, { status: 400 });
         }
 
+        const cookieStore = await cookies();
+        const token = cookieStore.get('accessToken')?.value;
+        const payload = token ? await verifyJwt(token) : null;
+        const authenticated = Boolean(payload?.username && payload?.sub);
+
         const today = new Date().toISOString().split('T')[0];
+        if (!authenticated && cookieStore.get('guestDatePlayed')?.value === today) {
+            return Response.json({ error: 'You have already played today.' }, { status: 409 });
+        }
+
         const questions: Question[] | undefined = await getQuestions(today);
 
         if (!questions) {
@@ -32,19 +41,7 @@ export async function POST(request: Request) {
         //calculate the score
         const score = calculateScore(data.userAns, questions);
 
-        //check cookies
-        const cookieStore = await cookies();
-        const token = cookieStore.get('accessToken')?.value;
-
-        //console.log('Access-token cookie exists:', Boolean(token));
-
-        if (token) {
-            const payload = await verifyJwt(token);
-
-            if (!payload?.username || !payload?.sub) {
-                return Response.json({ message: 'missing username or sub' });
-            }
-
+        if (authenticated && payload?.username && payload.sub) {
             //get the user state
             const usersState = await userState(payload?.sub);
             if (!usersState.Item) {
@@ -65,9 +62,18 @@ export async function POST(request: Request) {
             });
 
             return Response.json({ success: true, score: score, newStreak: newStreak }, { status: 201 }); //201 - because a new res was successfully generated on the server
-        } else {
-            return Response.json({ score: score });
         }
+
+        const nextMidnight = new Date(`${today}T00:00:00.000Z`);
+        nextMidnight.setUTCDate(nextMidnight.getUTCDate() + 1);
+        cookieStore.set('guestDatePlayed', today, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
+            expires: nextMidnight,
+        });
+        return Response.json({ score });
     } catch (error) {
         if (error instanceof InvalidAnswersError || error instanceof SyntaxError) {
             return Response.json({ error: error.message }, { status: 400 }); //client side error

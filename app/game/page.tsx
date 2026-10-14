@@ -141,10 +141,6 @@ export default function GameClient() {
         checkUserState();
     }, []);
 
-    if (played) {
-        redirect('/');
-    }
-
     //====USE EFFECT TO LOAD QUESTIONS ======
     useEffect(() => {
         async function loadQuestions() {
@@ -211,6 +207,14 @@ export default function GameClient() {
             storeScore();
         }
     }, [swipeCount, answers, router]);
+
+    if (played) {
+        redirect('/');
+    }
+
+    if (played === null) {
+        return <p>Loading...</p>;
+    }
 
     if (swipeCount >= 5) {
         return submitError ? <p role="alert">{submitError}</p> : <p>Submitting your score...</p>;
