@@ -6,14 +6,15 @@ export async function getLeaderboardData(): Promise<LeaderboardEntry[]> {
     const entries: LeaderboardEntry[] = [];
     let cursor: QueryCommandInput['ExclusiveStartKey'];
 
-    // The index must use the numeric score as its sort key to rank all records.
+    // Summary records mirror overallScore into the existing index sort key, score.
+    // A separate partition excludes legacy daily records.
     do {
         const response = await dynamoClient.send(
             new QueryCommand({
                 TableName: 'jusswipe-score-dynamodb',
                 IndexName: 'overall-score',
                 KeyConditionExpression: 'leaderboard = :leaderboard',
-                ExpressionAttributeValues: { ':leaderboard': 'OVERALL' },
+                ExpressionAttributeValues: { ':leaderboard': 'OVERALL_SUMMARY' },
                 ScanIndexForward: false,
                 Limit: LEADERBOARD_LIMIT - entries.length,
                 ExclusiveStartKey: cursor,
@@ -21,11 +22,17 @@ export async function getLeaderboardData(): Promise<LeaderboardEntry[]> {
         );
 
         for (const item of response.Items ?? []) {
-            if (!isLeaderboardEntry(item)) {
+            const entry = { ...item, score: item.overallScore };
+            if (item.recordId !== 'SUMMARY' || !isLeaderboardEntry(entry)) {
                 throw new Error('Invalid leaderboard record');
             }
             // Return only the fields needed by the table.
-            entries.push({ userId: item.userId, recordId: item.recordId, username: item.username, score: item.score });
+            entries.push({
+                userId: entry.userId,
+                recordId: entry.recordId,
+                username: entry.username,
+                score: entry.score,
+            });
         }
         cursor = response.LastEvaluatedKey;
     } while (cursor && entries.length < LEADERBOARD_LIMIT);
