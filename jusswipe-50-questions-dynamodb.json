@@ -1,0 +1,2352 @@
+[
+  {
+    "ID": {
+      "S": "q-007"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Jerry West"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Elgin Baylor"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who won NBA Finals MVP despite being on the losing team in 1969?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-008"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Richard Hamilton"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Chauncey Billups"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was named Finals MVP for the 2004 Detroit Pistons?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-009"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Hakeem Olajuwon"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "David Robinson"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which player won NBA MVP, Defensive Player of the Year and Finals MVP in 1994?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-010"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Larry Bird"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Cedric Maxwell"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was the 1981 NBA Finals MVP for Boston?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-011"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Dennis Johnson"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Gus Williams"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who won Finals MVP for Seattle in 1979?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-012"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Elvin Hayes"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Wes Unseld"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was Finals MVP when Washington won the 1978 NBA title?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-013"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Tony Parker"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Tim Duncan"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which player won Finals MVP for the 2007 San Antonio Spurs?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-014"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Stephen Curry"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Andre Iguodala"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was named the 2015 NBA Finals MVP?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-015"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Joe Dumars"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Isiah Thomas"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which player was Finals MVP for the 1989 Detroit Pistons?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-016"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "David Robinson"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Tim Duncan"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which player won Finals MVP with the 1999 Spurs?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-017"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Ray Allen"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Shane Battier"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who hit the game-tying three-pointer late in Game 6 of the 2013 NBA Finals?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-018"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Kevin Love"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Kyrie Irving"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who made the go-ahead three-pointer late in Game 7 of the 2016 NBA Finals?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-019"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Steve Kerr"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Toni Kukoc"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who hit the title-winning jumper for Chicago in Game 6 of the 1997 NBA Finals?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-020"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Scottie Pippen"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Michael Jordan"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who hit the series-winning shot against Cleveland in the 1989 first round known as The Shot?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-021"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Jimmy Butler"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Kawhi Leonard"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who hit the series-winning buzzer-beater in Game 7 against Philadelphia in the 2019 Eastern Conference semifinals?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-022"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Kobe Bryant"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Tracy McGrady"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who scored 81 points in a game against Toronto in 2006?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-023"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "David Robinson"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Hakeem Olajuwon"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who recorded a quadruple-double with 34 points, 10 rebounds, 10 assists and 10 blocks in 1994?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-024"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Dwyane Wade"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Shaquille O'Neal"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who led the 2006 Miami Heat to the title and won Finals MVP?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-025"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Maurice Lucas"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Bill Walton"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was Finals MVP for the 1977 Portland Trail Blazers?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-026"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "NBA"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Paul Pierce"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Kevin Garnett"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who won the 2008 NBA Finals MVP award?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-027"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Luka Doncic"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Goran Dragic"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was EuroBasket MVP when Slovenia won its first title in 2017?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-028"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Willy Hernangomez"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Juancho Hernangomez"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was MVP of the 2022 EuroBasket tournament?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-029"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Boris Diaw"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Tony Parker"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was named MVP of EuroBasket 2013 after leading France to gold?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-030"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Andrei Kirilenko"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Alexey Shved"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was EuroBasket MVP in 2007 when Russia won gold?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-031"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Pau Gasol"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Dirk Nowitzki"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who won EuroBasket MVP in 2005 despite Germany finishing runners-up?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-032"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Juan Carlos Navarro"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Rudy Fernandez"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who earned the EuroBasket 2011 MVP award?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-033"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Arvydas Sabonis"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Sarunas Jasikevicius"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was MVP of EuroBasket 2003?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-034"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Nikos Galis"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Panagiotis Giannakis"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who received EuroBasket MVP in 1987 when Greece won gold?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-035"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Spain"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Slovenia"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which country defeated Serbia in the EuroBasket 2017 final?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-036"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Spain"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "France"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which national team won EuroBasket 2022?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-037"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Marc Gasol"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Pau Gasol"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was EuroBasket MVP in both 2009 and 2015?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-038"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Ekpe Udoh"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Bogdan Bogdanovic"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was named MVP of the 2017 EuroLeague Final Four?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-039"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Olympiacos"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Fenerbahce"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which club won its first EuroLeague title in 2017?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-040"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Olympiacos"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "CSKA Moscow"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which club did Fenerbahce defeat in the 2017 EuroLeague championship game?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-041"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "European Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Vlade Divac"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Predrag Stojakovic"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who was EuroBasket MVP in 2001 representing Yugoslavia?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-042"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Kris Jenkins"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Ryan Arcidiacono"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who hit the championship-winning buzzer-beater for Villanova in 2016?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-043"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Dereck Whittenburg"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Lorenzo Charles"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who caught and dunked the winning shot for NC State in the 1983 title game?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-044"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Georgetown"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "St. John's"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which team did Villanova upset in the 1985 national championship game?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-045"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Dean Smith"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Jim Valvano"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who coached NC State to the 1983 NCAA championship?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-046"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "UNLV"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Arkansas"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which school won the 1990 NCAA title with a 103-73 victory over Duke?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-047"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "John Thompson"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Jerry Tarkanian"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who coached the UNLV Runnin' Rebels to the 1990 title?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-048"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Kansas"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "UCLA"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which team defeated Memphis in overtime to win the 2008 NCAA title?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-049"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Brandon Rush"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Mario Chalmers"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who hit the late three-pointer to force overtime in the 2008 NCAA final?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-050"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Virginia"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Texas Tech"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which team won the 2019 NCAA championship after losing to UMBC in 2018?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-051"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Jay Wright"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Tony Bennett"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who coached Virginia to its 2019 NCAA championship?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-052"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Baylor"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Gonzaga"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which university won the 2021 NCAA men's national championship?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-053"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Mark Few"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Scott Drew"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who coached Baylor to its first NCAA men's basketball title in 2021?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-054"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "UConn"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Purdue"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which school won consecutive NCAA championships in 2023 and 2024?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-055"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "B"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Jim Calhoun"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Dan Hurley"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Who coached UConn to back-to-back national championships in 2023 and 2024?"
+    }
+  },
+  {
+    "ID": {
+      "S": "q-056"
+    },
+    "active": {
+      "BOOL": true
+    },
+    "category": {
+      "S": "US College Basketball"
+    },
+    "correctOptionId": {
+      "S": "A"
+    },
+    "imageA": {
+      "S": ""
+    },
+    "imageB": {
+      "S": ""
+    },
+    "options": {
+      "L": [
+        {
+          "M": {
+            "id": {
+              "S": "A"
+            },
+            "text": {
+              "S": "Kansas"
+            }
+          }
+        },
+        {
+          "M": {
+            "id": {
+              "S": "B"
+            },
+            "text": {
+              "S": "Villanova"
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "S": "Which team won the 2022 NCAA championship after overcoming a 16-point deficit against North Carolina?"
+    }
+  }
+]

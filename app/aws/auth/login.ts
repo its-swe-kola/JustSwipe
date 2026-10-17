@@ -12,7 +12,7 @@ interface authType {
 
 export async function initiateAuth({ username, password }: authType) {
     const client = new CognitoIdentityProviderClient({
-        region: 'us-east-1',
+        region: process.env.AWS_REGION,
     });
 
     const command = new InitiateAuthCommand({

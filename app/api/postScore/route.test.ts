@@ -3,7 +3,7 @@ import { POST } from './route';
 import { GET } from '../checkUserState/route';
 import { cookies } from 'next/headers';
 import { verifyJwt } from '@/app/aws/auth/jwt';
-import { getQuestions } from '@/app/aws/getDynamodbQuestions';
+import { getQuestions } from '@/app/aws/questions/getDynamodbQuestions';
 import { storeScore } from '@/app/aws/score/storeDynamodbUserScore';
 import { userState } from '@/app/aws/userStateDynamodb/userState';
 import { calculateScore, InvalidAnswersError } from '@/app/game/calculateScore';

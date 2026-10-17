@@ -1,4 +1,4 @@
-import { initiateAuth } from '../../../aws/auth/signIn';
+import { initiateAuth } from '../../../aws/auth/login';
 
 interface SignInBody {
     username: string;

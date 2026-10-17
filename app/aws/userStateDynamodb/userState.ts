@@ -4,7 +4,7 @@ import { GetCommand } from '@aws-sdk/lib-dynamodb';
 //here we are getting the users summary data to make checks for streaks and lastplayed.
 export async function userState(userSub: string) {
     const params = {
-        TableName: 'jusswipe-score-dynamodb',
+        TableName: process.env.AWS_DYNAMODB_SCORE_TABLE,
         Key: {
             userId: userSub,
             recordId: 'SUMMARY',

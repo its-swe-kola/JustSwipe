@@ -1,4 +1,4 @@
-import { getQuestions } from '@/app/aws/getDynamodbQuestions';
+import { getQuestions } from '@/app/aws/questions/getDynamodbQuestions';
 import { getS3PlayerImages } from '@/app/aws/getS3PlayerImages';
 
 export async function GET() {
@@ -13,3 +13,9 @@ export async function GET() {
         questions: response ?? [],
     });
 }
+
+/*added 50 questions using the cli,- file structure matters
+need to add images 
+after picking questions change state to used - lambda?
+
+*/

@@ -1,7 +1,5 @@
 import { ConfirmSignUpCommand, CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';
 
-/** snippet-start:[javascript.v3.cognito-idp.actions.ConfirmSignUp] */
-
 interface confirmType {
     clientId: string;
     username: string;
@@ -9,7 +7,7 @@ interface confirmType {
 }
 export async function confirmSignUp({ clientId, username, code }: confirmType) {
     const client = new CognitoIdentityProviderClient({
-        region: 'us-east-1',
+        region: process.env.AWS_REGION,
     });
 
     const command = new ConfirmSignUpCommand({

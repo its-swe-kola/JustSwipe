@@ -5,7 +5,7 @@ import type { Question } from '../game/types';
 
 //created client
 const s3Client = new S3Client({
-    region: 'eu-north-1',
+    region: process.env.AWS_S3_REGION,
 });
 
 //incoming data - array of objects [ {}, {}, ]

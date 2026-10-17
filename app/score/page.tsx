@@ -111,9 +111,6 @@ function ScoreContent() {
                     Back to home
                 </Link>
             </div>
-            <p className="account-footer">
-                <Link href="/gameRules">View game rules</Link>
-            </p>
         </PageCard>
     );
 }
