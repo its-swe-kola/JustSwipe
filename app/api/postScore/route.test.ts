@@ -10,7 +10,7 @@ import { calculateScore, InvalidAnswersError } from '@/app/game/calculateScore';
 
 jest.mock('next/headers', () => ({ cookies: jest.fn() }));
 jest.mock('@/app/aws/auth/jwt', () => ({ verifyJwt: jest.fn() }));
-jest.mock('@/app/aws/getDynamodbQuestions', () => ({ getQuestions: jest.fn() }));
+jest.mock('@/app/aws/questions/getDynamodbQuestions', () => ({ getQuestions: jest.fn() }));
 jest.mock('@/app/aws/score/storeDynamodbUserScore', () => ({ storeScore: jest.fn() }));
 jest.mock('@/app/aws/userStateDynamodb/userState', () => ({ userState: jest.fn() }));
 jest.mock('@/utils/validateStreaks', () => ({ validateStreak: jest.fn(() => 0) }));
