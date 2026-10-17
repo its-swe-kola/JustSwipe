@@ -53,9 +53,7 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
 
     try {
         const command = new TransactWriteCommand(input);
-        const res = await dynamoClient.send(command);
-
-        //console.log(res);
+        await dynamoClient.send(command);
         return {
             newStreak,
         };
