@@ -2,13 +2,10 @@ import { storeScore } from '@/app/aws/score/storeDynamodbUserScore';
 import { verifyJwt } from '@/app/aws/auth/jwt';
 import { cookies } from 'next/headers';
 import { calculateScore, InvalidAnswersError } from '@/app/game/calculateScore';
-import { getQuestions } from '@/app/aws/getDynamodbQuestions';
+import { getQuestions } from '@/app/aws/questions/getDynamodbQuestions';
 import type { Question } from '@/app/game/types';
 import { userState } from '@/app/aws/userStateDynamodb/userState';
 import { validateStreak } from '@/utils/validateStreaks';
-
-//refactor this route it should only send request
-//streaks, score validation adn calculation
 
 export async function POST(request: Request) {
     try {
@@ -64,6 +61,7 @@ export async function POST(request: Request) {
             return Response.json({ success: true, score: score, newStreak: newStreak }, { status: 201 }); //201 - because a new res was successfully generated on the server
         }
 
+        //for unauth players
         const nextMidnight = new Date(`${today}T00:00:00.000Z`);
         nextMidnight.setUTCDate(nextMidnight.getUTCDate() + 1);
         cookieStore.set('guestDatePlayed', today, {

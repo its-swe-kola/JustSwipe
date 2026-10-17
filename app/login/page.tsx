@@ -28,7 +28,7 @@ export default function Login() {
                 setError(data.message || 'Unable to log in. Please try again.');
                 return;
             }
-            router.push('/gameRules');
+            router.push('/');
         } catch {
             setError('Something went wrong. Please try again.');
         } finally {

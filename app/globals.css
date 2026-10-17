@@ -251,6 +251,9 @@ body {
 }
 
 /* Home shares the account design with a spacious, simple layout. */
+.home-page .account-page {
+    padding-top: 5rem;
+}
 .home-page .account-card {
     padding-block: 3rem;
     text-align: center;
@@ -267,6 +270,12 @@ body {
     margin-top: 2.5rem;
 }
 .home-actions .account-button {
+    min-height: 3.25rem;
+}
+.home-play-state,
+.home-account-state {
+    display: grid;
+    align-items: center;
     min-height: 3.25rem;
 }
 .home-secondary {

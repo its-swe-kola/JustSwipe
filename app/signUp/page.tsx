@@ -4,7 +4,7 @@ import { type SubmitEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import PageCard from '../components/PageCard';
-import { cognitoSignUp } from '../aws/auth/cognitoAuth';
+import { cognitoSignUp } from '../aws/auth/signUp';
 
 export default function SignUp() {
     const [username, setUsername] = useState('');

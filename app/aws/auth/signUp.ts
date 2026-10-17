@@ -1,7 +1,7 @@
 import { CognitoIdentityProviderClient, SignUpCommand } from '@aws-sdk/client-cognito-identity-provider';
 
 const config = {
-    region: 'us-east-1',
+    region: process.env.AWS_REGION,
 };
 const client = new CognitoIdentityProviderClient(config);
 
@@ -15,13 +15,12 @@ export async function cognitoSignUp({ username, password, email }: cogSignUpType
     try {
         const input = {
             ClientId: '7svqjqvhdohgddq5088ptfl71k',
-            Username: username, // required
+            Username: username,
             Password: password,
             UserAttributes: [
                 // AttributeListType
                 {
-                    // AttributeType
-                    Name: 'email', // required
+                    Name: 'email',
                     Value: email,
                 },
             ],
@@ -34,5 +33,3 @@ export async function cognitoSignUp({ username, password, email }: cogSignUpType
         console.error('Sign-up failed:', err);
     }
 }
-
-//this is signup

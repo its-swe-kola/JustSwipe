@@ -21,14 +21,14 @@ resource "aws_dynamodb_table" "scores" {
   }
 
   attribute {
-    name = "score"
+    name = "overallScore"
     type = "N"
   }
 
   global_secondary_index {
-    name            = "overall-score"
+    name            = "summary-overall-score"
     hash_key        = "leaderboard"
-    range_key       = "score"
+    range_key       = "overallScore"
     projection_type = "ALL"
   }
 }

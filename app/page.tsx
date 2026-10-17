@@ -58,7 +58,11 @@ export default function Home() {
                 </p>
             );
         if (played === null) {
-            return <p>Loading...</p>;
+            return (
+                <button className="account-button" type="button" disabled>
+                    Checking today’s game…
+                </button>
+            );
         }
 
         if (played) {
@@ -81,20 +85,24 @@ export default function Home() {
             >
                 {showStreaks()}
                 <div className="home-actions">
-                    {userPlay()}
+                    <div className="home-play-state" aria-live="polite" aria-busy={played === null && !stateError}>
+                        {userPlay()}
+                    </div>
                     <Link className="account-button home-secondary" href="/leaderboard">
                         View leaderboard
                     </Link>
-                    {authenticated === false && (
-                        <Link className="account-button home-secondary" href="/login">
-                            Log in
-                        </Link>
-                    )}
-                    {authenticated === true && (
-                        <p className="score-caption" role="status">
-                            You’re signed in.
-                        </p>
-                    )}
+                    <div className="home-account-state" aria-busy={authenticated === null && !stateError}>
+                        {authenticated === false && (
+                            <Link className="account-button home-secondary" href="/login">
+                                Log in
+                            </Link>
+                        )}
+                        {authenticated === true && (
+                            <p className="score-caption" role="status">
+                                You’re signed in.
+                            </p>
+                        )}
+                    </div>
                 </div>
             </PageCard>
         </div>

@@ -16,7 +16,7 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
         TransactItems: [
             {
                 Put: {
-                    TableName: 'jusswipe-score-dynamodb',
+                    TableName: process.env.AWS_DYNAMODB_SCORE_TABLE,
                     Item: {
                         userId: sub,
                         username,
@@ -28,14 +28,14 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
             },
             {
                 Update: {
-                    TableName: 'jusswipe-score-dynamodb',
+                    TableName: process.env.AWS_DYNAMODB_SCORE_TABLE,
                     Key: {
                         userId: sub,
                         recordId: 'SUMMARY',
                     },
 
                     UpdateExpression:
-                        'ADD overallScore :score, gamesPlayed :one SET username = :username, lastPlayedDate = :today, streaks = :newStreak, leaderboard = :leaderboard, score = if_not_exists(overallScore, :zero) + :score',
+                        'ADD overallScore :score, gamesPlayed :one SET username = :username, lastPlayedDate = :today, streaks = :newStreak, leaderboard = :leaderboard',
 
                     ExpressionAttributeValues: {
                         ':score': score,
@@ -44,7 +44,6 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
                         ':today': today,
                         ':newStreak': newStreak,
                         ':leaderboard': 'OVERALL_SUMMARY',
-                        ':zero': 0,
                     },
                 },
             },
@@ -56,7 +55,7 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
         const command = new TransactWriteCommand(input);
         const res = await dynamoClient.send(command);
 
-        console.log(res);
+        //console.log(res);
         return {
             newStreak,
         };

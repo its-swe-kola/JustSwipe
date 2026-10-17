@@ -45,17 +45,3 @@ export async function GET() {
         { headers: { 'Cache-Control': 'no-store' } }
     );
 }
-
-/**
- * user comes on homw screen, you get play button or score and leaderboard.
- *
- * LASTPLAYED DATE CAN BE TWO THINGS
- * ANYDATE
- * TODAY =>
- *
- *DO SOME CLEANING 
- APPLY ONE GAME PLAY FOR UNAUTH USERS 
- ADD MORE QUESTIONS 
-
- *
- */

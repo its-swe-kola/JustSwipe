@@ -13,13 +13,13 @@ export async function getDynamodbUserScore(userSub: string) {
         TransactItems: [
             {
                 Get: {
-                    TableName: 'jusswipe-score-dynamodb',
+                    TableName: process.env.AWS_DYNAMODB_SCORE_TABLE,
                     Key: { userId: userSub, recordId: today },
                 },
             },
             {
                 Get: {
-                    TableName: 'jusswipe-score-dynamodb',
+                    TableName: process.env.AWS_DYNAMODB_SCORE_TABLE,
                     Key: { userId: userSub, recordId: 'SUMMARY' },
                 },
             },

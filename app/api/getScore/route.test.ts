@@ -28,7 +28,7 @@ test('reads today and summary for the verified user and returns score and streak
     const command = send.mock.calls[0][0] as unknown as { input: { TransactItems: unknown[] } };
     expect(command.input.TransactItems).toEqual(
         [today, 'SUMMARY'].map((recordId) => ({
-            Get: { TableName: 'jusswipe-score-dynamodb', Key: { userId: 'user-1', recordId } },
+            Get: { TableName: process.env.AWS_DYNAMODB_SCORE_TABLE, Key: { userId: 'user-1', recordId } },
         }))
     );
 });
