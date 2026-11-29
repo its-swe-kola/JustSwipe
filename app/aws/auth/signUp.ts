@@ -1,7 +1,7 @@
 import { CognitoIdentityProviderClient, SignUpCommand } from '@aws-sdk/client-cognito-identity-provider';
 
 const config = {
-    region: process.env.AWS_REGION,
+    region: 'us-east-1',
 };
 const client = new CognitoIdentityProviderClient(config);
 
