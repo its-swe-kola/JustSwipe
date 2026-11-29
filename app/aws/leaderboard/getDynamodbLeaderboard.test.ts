@@ -26,7 +26,7 @@ test('queries only summary leaderboard records and returns overall totals', asyn
     ]);
     expect(send.mock.calls[0][0].input).toEqual(
         expect.objectContaining({
-            IndexName: 'summary-overall-score',
+            IndexName: 'overall-score',
             ExpressionAttributeValues: { ':leaderboard': 'OVERALL_SUMMARY' },
             ScanIndexForward: false,
             Limit: 7,
@@ -49,7 +49,7 @@ test('rejects a daily record in the summary partition', async () => {
     await expect(getLeaderboardData()).rejects.toThrow('Invalid leaderboard record');
 });
 
-test('saves daily scores separately and increments the summary total without duplicating it', async () => {
+test('saves daily scores separately and keeps the leaderboard sort key in sync with the summary total', async () => {
     jest.spyOn(console, 'log').mockImplementation(() => {});
     send.mockResolvedValue({ $metadata: {} });
     await storeScore({ username: 'alice', sub: 'alice-id', score: 4, streaks: 2 });
@@ -58,7 +58,7 @@ test('saves daily scores separately and increments the summary total without dup
     expect(daily.Put.Item.score).toBe(4);
     expect(summaryUpdate.Update.Key.recordId).toBe('SUMMARY');
     expect(summaryUpdate.Update.ExpressionAttributeValues[':leaderboard']).toBe('OVERALL_SUMMARY');
-    expect(summaryUpdate.Update.UpdateExpression).not.toMatch(/(?:SET|,)\s*score\s*=/);
-    expect(summaryUpdate.Update.ExpressionAttributeValues).not.toHaveProperty(':zero');
+    expect(summaryUpdate.Update.UpdateExpression).toContain('score = if_not_exists(overallScore, :zero) + :score');
+    expect(summaryUpdate.Update.ExpressionAttributeValues[':zero']).toBe(0);
     expect(summaryUpdate.Update.UpdateExpression).toContain('ADD overallScore :score');
 });

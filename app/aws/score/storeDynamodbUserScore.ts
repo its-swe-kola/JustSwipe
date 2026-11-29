@@ -35,10 +35,11 @@ export async function storeScore({ username, sub, score, streaks }: StoreScoreTy
                     },
 
                     UpdateExpression:
-                        'ADD overallScore :score, gamesPlayed :one SET username = :username, lastPlayedDate = :today, streaks = :newStreak, leaderboard = :leaderboard',
+                        'ADD overallScore :score, gamesPlayed :one SET username = :username, lastPlayedDate = :today, streaks = :newStreak, leaderboard = :leaderboard, score = if_not_exists(overallScore, :zero) + :score',
 
                     ExpressionAttributeValues: {
                         ':score': score,
+                        ':zero': 0,
                         ':one': 1,
                         ':username': username,
                         ':today': today,

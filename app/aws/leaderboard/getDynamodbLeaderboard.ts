@@ -6,13 +6,13 @@ export async function getLeaderboardData(): Promise<LeaderboardEntry[]> {
     const entries: LeaderboardEntry[] = [];
     let cursor: QueryCommandInput['ExclusiveStartKey'];
 
-    // The summary index ranks users directly by overallScore.
+    // Summary records mirror overallScore into the index sort key, score.
     // A separate partition excludes legacy daily records.
     do {
         const response = await dynamoClient.send(
             new QueryCommand({
                 TableName: process.env.AWS_DYNAMODB_SCORE_TABLE,
-                IndexName: 'summary-overall-score',
+                IndexName: 'overall-score',
                 KeyConditionExpression: 'leaderboard = :leaderboard',
                 ExpressionAttributeValues: { ':leaderboard': 'OVERALL_SUMMARY' },
                 ScanIndexForward: false,
