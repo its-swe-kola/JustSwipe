@@ -7,7 +7,7 @@ interface confirmType {
 }
 export async function confirmSignUp({ clientId, username, code }: confirmType) {
     const client = new CognitoIdentityProviderClient({
-        region: process.env.AWS_REGION,
+        region: 'us-east-1',
     });
 
     const command = new ConfirmSignUpCommand({
