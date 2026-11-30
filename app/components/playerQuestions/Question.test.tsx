@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import Questions from './Questions';
 import type { Question } from '@/app/game/types';
 
@@ -38,4 +38,19 @@ test('renders two images', async () => {
     const images = await screen.findAllByRole('img');
 
     expect(images.length).toBe(2);
+});
+
+test.each([
+    ['Kawhi', '←', 'left'],
+    ['Klay', '→', 'right'],
+])('choosing %s sends the matching swipe direction', (name, arrow, direction) => {
+    const handleSwipe = jest.fn();
+    render(<Questions question={mockQuestions} handleSwipe={handleSwipe} />);
+
+    const button = screen.getByRole('button', { name: `Choose ${name}` });
+    expect(button).toHaveTextContent(arrow);
+    fireEvent.click(button);
+
+    expect(handleSwipe).toHaveBeenCalledTimes(1);
+    expect(handleSwipe).toHaveBeenCalledWith(direction);
 });
