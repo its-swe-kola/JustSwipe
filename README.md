@@ -1,40 +1,51 @@
 # JustSwipe
 
-I am passionate about software engineering and will use this project as an opportunity to explore and apply industry tools such as Docker, Jenkins, and AWS, while deepening my understanding of software engineering concepts and further developing my development skills.
+JustSwipe is a daily basketball quiz built with Next.js. Players answer questions about NBA players, track their streaks, and compete on an overall leaderboard.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+**Live demo:** [Play JustSwipe](https://13.219.204.117)
 
-## Getting Started
+## AWS deployment
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+Browser → HTTPS :443 → Nginx → Next.js on 127.0.0.1:3000
+                        └────── Ubuntu EC2 instance ──────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **EC2 and Nginx** serve the production build on Ubuntu. Nginx terminates TLS using a Let's Encrypt certificate for the public IP and proxies requests to Next.js. Certbot handles certificate renewal.
+- **systemd** starts Next.js at boot and restarts it after a process failure. Nginx can reach the app over the VM's loopback interface.
+- **Amazon Cognito** handles registration, email confirmation, and sign-in. **DynamoDB** stores daily question sets and player scores. The `overall-score` index serves ranked leaderboard entries.
+- **Amazon S3** stores player images. Next.js generates signed URLs so browsers can fetch them. **EventBridge** schedules the daily question update outside the web app.
+- **Terraform** defines the EC2 instance, security group, IAM role, Cognito resources, and score table. The EC2 instance role provides temporary credentials and grants scoped access to DynamoDB and S3.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Use Node.js 22 and npm. Set these values in a local `.env.local` file or in your shell, adjusting the regions and table names for your AWS setup.
 
-## Learn More
+| Variable | Value for this deployment |
+| --- | --- |
+| `AWS_REGION` | `us-east-1` |
+| `AWS_S3_REGION` | `eu-north-1` |
+| `AWS_DYNAMODB_SCORE_TABLE` | `jusswipe-score-dynamodb` |
+| `AWS_DYNAMODB_QUESTION_TABLE` | `jusswipe-daily-questions` |
 
-To learn more about Next.js, take a look at the following resources:
+For local testing against AWS, use an authorized AWS profile. The regions and table names configure which resources the app uses. AWS credentials come from the SDK's credential provider chain.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm ci
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000). Run `npm run check` for tests, linting, and type checking.
 
-## Deploy on Vercel
+## Update the EC2 deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+From the app checkout on EC2, check `git status --short` and preserve any VM-only dependency updates before pulling. With `main` checked out, install dependencies from the lockfile you intend to deploy, rebuild, and restart the service.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+git pull --ff-only origin main &&
+  npm ci &&
+  npm run build &&
+  sudo systemctl restart jusswipe
+```
+
+Check the service with `systemctl status jusswipe` and read its logs with `sudo journalctl -u jusswipe -n 50 --no-pager`. Verify signup, today's questions and images, and the leaderboard through the public HTTPS URL.
