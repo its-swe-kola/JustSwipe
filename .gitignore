@@ -43,7 +43,9 @@ next-env.d.ts
 #environment-variables
 .env
 
+#terraform
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
+*.tfplan
